@@ -146,72 +146,145 @@ Ein Beispiel für die Projektbeschreibung, eine Veranstaltungsverwaltung wie im 
    - Jedes Event hat eine eigene Detailseite.
 
 
-Ergebnis
---------
+Ergebnis "Codex"
+----------------
 
-### Kurzfassung
+Kurzfassung
+~~~~~~~~~~~
 
 Ich konnte die aktuelle Metadaten-Datei vollständig lesen. Nach den überarbeiteten Regeln gelten die allgemeinen
-`capabilities` und `works_with` der ausgewählten Typen auch für MM 2.5, sofern kein entsprechender `lines`-Eintrag sie
-überschreibt. Bei den hier ausgewählten Typen sehe ich keine solche Überschreibung und keine relevante `feature.since`-Angabe.
+``capabilities`` und ``works_with`` der ausgewählten Typen auch für MM 2.5, sofern kein entsprechender ``lines``-Eintrag sie
+überschreibt. Bei den hier ausgewählten Typen sehe ich keine solche Überschreibung und keine relevante ``feature.since``-Angabe.
 
 Die MM-2.5-Linien der benötigten Erweiterungspakete sind im Katalog als **Early Access** markiert. Zugang:
-[MetaModels Early Access](https://now.metamodel.me/de/unterstuetzer/fundraising). Ich nenne deshalb keine
-`composer require`-Befehle. `metamodels/core` ist für MM 2.5 als `public` gelistet.
-[Metadatenkatalog](https://metamodels.github.io/mcp-metadata/metadata.min.json)
+`MetaModels Early Access <https://now.metamodel.me/de/unterstuetzer/fundraising>`__. Ich nenne deshalb keine
+``composer require``-Befehle. ``metamodels/core`` ist für MM 2.5 als ``public`` gelistet.
+`Metadatenkatalog <https://metamodels.github.io/mcp-metadata/metadata.min.json>`__
 
-### Datenmodell
+Datenmodell
+~~~~~~~~~~~
 
 Ich schlage drei mehrsprachige MetaModels vor: **Events**, **Kategorien** und **Schlagworte**, jeweils mit DE, EN und
 FR sowie DE als Fallback. Für verknüpfte mehrsprachige MetaModels empfiehlt das Handbuch dasselbe Sprachschema und
-dieselbe Fallbacksprache. [Mehrsprachigkeit in
-MetaModels](https://metamodels.readthedocs.io/de/latest/manual/component/multi-language.html)
+dieselbe Fallbacksprache. `Mehrsprachigkeit in MetaModels <https://metamodels.readthedocs.io/de/latest/manual/component/multi-language.html>`__
 
-| MetaModel | Felder |
-|---|---|
-| **Events** | `title` — `translatedtext`, Pflicht; `alias` — `translatedalias`, Pflicht, aus Titel und Startdatum; `description` — `translatedlongtext`; `image` — `file`, ein gemeinsames Bild für alle Sprachen; `category` — `select`, Pflicht; `tags` — `tags`, Mehrfachwert; Startdatum, Enddatum, Uhrzeit — `timestamp`; `multi_day`, `published`, `cancelled` — `checkbox`; `place` — `translatedtext`; Preis — `decimal`; maximale Teilnehmerzahl — `numeric`; Kontaktname, E-Mail und Telefon — jeweils `text`, sprachunabhängig. |
-| **Kategorien** | Name — `translatedtext`, Pflicht; Konferenz, Workshop, Seminar. |
-| **Schlagworte** | Name — `translatedtext`, Pflicht; Sport, Musik, Theater, persönliche Entwicklung, Ökologie. |
+.. list-table::
+   :header-rows: 1
+   :widths: 20 80
 
-Als Annahme verwende ich zwei Checkboxen: `published` steuert die Liste, `cancelled` kennzeichnet die Absage. Ein abgesagtes Event kann damit weiterhin veröffentlicht sein und erscheint mit Absagehinweis. Das Eventverwaltungs-Rezept im Handbuch nutzt dieses Modell ebenfalls. [Eventverwaltung mit einem KI-Agenten](https://metamodels.readthedocs.io/de/latest/cookbook/mcp/event-management.html)
+   * - MetaModel
+     - Felder
+   * - **Events**
+     - ``title`` — ``translatedtext``, Pflicht; ``alias`` — ``translatedalias``, Pflicht, aus Titel und Startdatum; ``description`` — ``translatedlongtext``; ``image`` — ``file``, ein gemeinsames Bild für alle Sprachen; ``category`` — ``select``, Pflicht; ``tags`` — ``tags``, Mehrfachwert; Startdatum, Enddatum, Uhrzeit — ``timestamp``; ``multi_day``, ``published``, ``cancelled`` — ``checkbox``; ``place`` — ``translatedtext``; Preis — ``decimal``; maximale Teilnehmerzahl — ``numeric``; Kontaktname, E-Mail und Telefon — jeweils ``text``, sprachunabhängig.
+   * - **Kategorien**
+     - Name — ``translatedtext``, Pflicht; Konferenz, Workshop, Seminar.
+   * - **Schlagworte**
+     - Name — ``translatedtext``, Pflicht; Sport, Musik, Theater, persönliche Entwicklung, Ökologie.
 
-### Zuordnung und Prüfung
+Als Annahme verwende ich zwei Checkboxen: ``published`` steuert die Liste, ``cancelled`` kennzeichnet die Absage. Ein abgesagtes Event kann damit weiterhin veröffentlicht sein und erscheint mit Absagehinweis. Das Eventverwaltungs-Rezept im Handbuch nutzt dieses Modell ebenfalls. :ref:`Eventverwaltung mit einem KI-Agenten <rst_cookbook_mcp_event-management>`
 
-| Funktion | Typ und Begründung | Verfügbarkeit MM 2.5 | Zusatzpakete | Kompatibilität / offene Prüfung |
-|---|---|---|---|---|
-| Titel, Ort, Kategorienamen, Schlagwortnamen | `translatedtext`: mehrsprachiger Kurztext; `multilingual: true`, einzelner Wert | Early Access | `attribute_translatedtext` benötigt `attribute_text: ^2.5@dev`; auch dieses Paket ist Early Access | Deklariert kompatibel: Contao `^5.7`, MM Core `^2.5`. Hosting-Voraussetzung: PHP `^8.4`. |
-| Beschreibung | `translatedlongtext`: mehrsprachiger Langtext; einzelner Wert | Early Access | `attribute_translatedlongtext` | Deklariert kompatibel mit Contao `^5.7` und MM Core `^2.5`; PHP `^8.4` fürs Hosting. Backend-Widget und Editor-Konfiguration prüfen. |
-| Detailseiten-Alias | `translatedalias`: mehrsprachiger URL-Schlüssel; einzelner Wert | Early Access | `attribute_translatedalias` | Deklariert kompatibel mit Contao `^5.7` und MM Core `^2.5`; PHP `^8.4` fürs Hosting. Aliasbildung und Routing prüfen. Das Handbuch empfiehlt Titel plus Startdatum als Aliasbasis und beide als Pflichtfelder. [Liste mit Detailseite](https://metamodels.readthedocs.io/de/latest/cookbook/frontend/list-with-detail-page.html) |
-| Bild und Thumbnail | `file`: Datei aus der Contao-Dateiverwaltung; `multiple: true` bedeutet, dass Mehrfachauswahl unterstützt wird. Für dieses Projekt auf ein Bild konfigurieren. | Early Access | `attribute_file` | Deklariert kompatibel mit Contao `^5.7` und MM Core `^2.5`; PHP `^8.4` fürs Hosting. Thumbnail-Option und Größe in der Render-Einstellung prüfen. [Datei-Attribut](https://metamodels.readthedocs.io/de/latest/manual/component/attribute/file.html) |
-| Startdatum, Enddatum, Uhrzeit | `timestamp`: Datum, Zeit oder beides; einzelner, nicht mehrsprachiger Wert | Early Access | `attribute_timestamp` benötigt `attribute_numeric: ^2.5@dev`; beide Early Access | Deklariert kompatibel mit Contao `^5.7` und MM Core `^2.5`; PHP `^8.4` fürs Hosting. Datumsfilter bezieht sich auf das Startdatum. |
-| Mehrtägig, veröffentlicht, abgesagt | `checkbox`: einzelner Ja/Nein-Wert | Early Access | `attribute_checkbox` | Deklariert kompatibel mit Contao `^5.7` und MM Core `^2.5`; PHP `^8.4` fürs Hosting. Enddatum nur bei `multi_day` anzeigen; bedingte Pflichtvalidierung separat prüfen. |
-| Preis, maximale Teilnehmerzahl | `decimal` für den Preis; `numeric` für eine ganze Zahl | Early Access | `attribute_decimal`, `attribute_numeric` | Deklariert kompatibel mit Contao `^5.7` und MM Core `^2.5`; PHP `^8.4` fürs Hosting. Währung ist nicht angegeben; ich nehme eine projektweit einheitliche Währung an. |
-| Kontaktfelder | `text`: kurze Textwerte | Early Access | `attribute_text` | Deklariert kompatibel mit Contao `^5.7` und MM Core `^2.5`; PHP `^8.4` fürs Hosting. E-Mail-Validierung ist nicht durch die Typangabe belegt. |
-| Kategorie-Frontendfilter | Attribut `select` plus Filter `select`; `works_with.attribute_types` enthält `select` | Early Access | `attribute_select`, `filter_select` | Deklariert kompatibel mit Contao `^5.7` und MM Core `^2.5`; PHP `^8.4` fürs Hosting. `attribute_count` fehlt beim Filtertyp, also unbekannt. |
-| Schlagwort-Frontendfilter | Attribut `tags` plus Filter `tags`; `multiple: true`, Quelle kann ein MetaModel sein | Early Access | `attribute_tags`, `filter_tags` | Deklariert kompatibel mit Contao `^5.7` und MM Core `^2.5`; PHP `^8.4` fürs Hosting. `attribute_count` fehlt beim Filtertyp, also unbekannt. |
-| Datumsbereich von/bis | Filter `fromtodate` auf einem `timestamp`; `works_with` nennt genau einen Datumswert | Early Access | `filter_fromto` | Deklariert kompatibel mit Contao `^5.7` und MM Core `^2.5`; PHP `^8.4` fürs Hosting. Filtert nach Startdatum im gewählten Bereich; ob auch Events erfasst werden sollen, die vorher starten und in den Bereich hineinreichen, ist offen. [Datumsbereichsfilter](https://metamodels.readthedocs.io/en/latest/manual/component/filter/fromto-date.html) |
-| Nur veröffentlichte Events | Fester Filter `checkbox_published` auf `published`; `works_with` nennt `checkbox` | Early Access | Paket `attribute_checkbox` | Deklariert kompatibel mit Contao `^5.7` und MM Core `^2.5`; PHP `^8.4` fürs Hosting. `attribute_count` ist im Katalog nicht angegeben. |
-| Detailseite | `simplelookup` mit `translatedalias`; der Katalog führt `translatedalias` als unterstützten Typ | **Core: public** | `metamodels/core` | Deklariert kompatibel mit Contao `^5.7`; PHP `^8.4` fürs Hosting. Seiten- und Alias-Einstellungen für MM 2.5 prüfen. |
-| Absteigende Sortierung | Kein Attributtyp; Liste nach Startdatum sortieren | Nicht paketgebunden | — | Sortierbarkeit und konkrete Sortierkonfiguration sind im JSON nicht belegt; prüfen. |
+Zuordnung und Prüfung
+~~~~~~~~~~~~~~~~~~~~~
 
-Für die verwendeten Early-Access-Pakete steht in der MM-2.5-Linie `contao/core-bundle: ^5.7`, `metamodels/core: ^2.5`
-und `php: ^8.4`. Die PHP-Version ist eine Hosting-Voraussetzung, keine Zielversion des Projekts. Das Core-Paket ist
-`public` und hat in seiner MM-2.5-Linie zusätzlich Abhängigkeiten wie `dc-general: ^2.5@dev`, Events-Bindings `^5.7`,
-Meta-Palettes `^2.1`, Translator `^2.6` und URL Builder `^2.1`.
+.. list-table::
+   :header-rows: 1
+   :widths: 20 20 20 20 20
 
-Der Installationsstand ist unbekannt, da weder `composer show` noch `composer.json` vorliegt. `frontend_editing.requires`
+   * - Funktion
+     - Typ und Begründung
+     - Verfügbarkeit MM 2.5
+     - Zusatzpakete
+     - Kompatibilität / offene Prüfung
+   * - Titel, Ort, Kategorienamen, Schlagwortnamen
+     - ``translatedtext``: mehrsprachiger Kurztext; ``multilingual: true``, einzelner Wert
+     - Early Access
+     - ``attribute_translatedtext`` benötigt ``attribute_text: ^2.5@dev``; auch dieses Paket ist Early Access
+     - Deklariert kompatibel: Contao ``^5.7``, MM Core ``^2.5``. Hosting-Voraussetzung: PHP ``^8.4``.
+   * - Beschreibung
+     - ``translatedlongtext``: mehrsprachiger Langtext; einzelner Wert
+     - Early Access
+     - ``attribute_translatedlongtext``
+     - Deklariert kompatibel mit Contao ``^5.7`` und MM Core ``^2.5``; PHP ``^8.4`` fürs Hosting. Backend-Widget und Editor-Konfiguration prüfen.
+   * - Detailseiten-Alias
+     - ``translatedalias``: mehrsprachiger URL-Schlüssel; einzelner Wert
+     - Early Access
+     - ``attribute_translatedalias``
+     - Deklariert kompatibel mit Contao ``^5.7`` und MM Core ``^2.5``; PHP ``^8.4`` fürs Hosting. Aliasbildung und Routing prüfen. Das Handbuch empfiehlt Titel plus Startdatum als Aliasbasis und beide als Pflichtfelder. `Liste mit Detailseite <https://metamodels.readthedocs.io/de/latest/cookbook/frontend/list-with-detail-page.html>`__
+   * - Bild und Thumbnail
+     - ``file``: Datei aus der Contao-Dateiverwaltung; ``multiple: true`` bedeutet, dass Mehrfachauswahl unterstützt wird. Für dieses Projekt auf ein Bild konfigurieren.
+     - Early Access
+     - ``attribute_file``
+     - Deklariert kompatibel mit Contao ``^5.7`` und MM Core ``^2.5``; PHP ``^8.4`` fürs Hosting. Thumbnail-Option und Größe in der Render-Einstellung prüfen. `Datei-Attribut <https://metamodels.readthedocs.io/de/latest/manual/component/attribute/file.html>`__
+   * - Startdatum, Enddatum, Uhrzeit
+     - ``timestamp``: Datum, Zeit oder beides; einzelner, nicht mehrsprachiger Wert
+     - Early Access
+     - ``attribute_timestamp`` benötigt ``attribute_numeric: ^2.5@dev``; beide Early Access
+     - Deklariert kompatibel mit Contao ``^5.7`` und MM Core ``^2.5``; PHP ``^8.4`` fürs Hosting. Datumsfilter bezieht sich auf das Startdatum.
+   * - Mehrtägig, veröffentlicht, abgesagt
+     - ``checkbox``: einzelner Ja/Nein-Wert
+     - Early Access
+     - ``attribute_checkbox``
+     - Deklariert kompatibel mit Contao ``^5.7`` und MM Core ``^2.5``; PHP ``^8.4`` fürs Hosting. Enddatum nur bei ``multi_day`` anzeigen; bedingte Pflichtvalidierung separat prüfen.
+   * - Preis, maximale Teilnehmerzahl
+     - ``decimal`` für den Preis; ``numeric`` für eine ganze Zahl
+     - Early Access
+     - ``attribute_decimal``, ``attribute_numeric``
+     - Deklariert kompatibel mit Contao ``^5.7`` und MM Core ``^2.5``; PHP ``^8.4`` fürs Hosting. Währung ist nicht angegeben; ich nehme eine projektweit einheitliche Währung an.
+   * - Kontaktfelder
+     - ``text``: kurze Textwerte
+     - Early Access
+     - ``attribute_text``
+     - Deklariert kompatibel mit Contao ``^5.7`` und MM Core ``^2.5``; PHP ``^8.4`` fürs Hosting. E-Mail-Validierung ist nicht durch die Typangabe belegt.
+   * - Kategorie-Frontendfilter
+     - Attribut ``select`` plus Filter ``select``; ``works_with.attribute_types`` enthält ``select``
+     - Early Access
+     - ``attribute_select``, ``filter_select``
+     - Deklariert kompatibel mit Contao ``^5.7`` und MM Core ``^2.5``; PHP ``^8.4`` fürs Hosting. ``attribute_count`` fehlt beim Filtertyp, also unbekannt.
+   * - Schlagwort-Frontendfilter
+     - Attribut ``tags`` plus Filter ``tags``; ``multiple: true``, Quelle kann ein MetaModel sein
+     - Early Access
+     - ``attribute_tags``, ``filter_tags``
+     - Deklariert kompatibel mit Contao ``^5.7`` und MM Core ``^2.5``; PHP ``^8.4`` fürs Hosting. ``attribute_count`` fehlt beim Filtertyp, also unbekannt.
+   * - Datumsbereich von/bis
+     - Filter ``fromtodate`` auf einem ``timestamp``; ``works_with`` nennt genau einen Datumswert
+     - Early Access
+     - ``filter_fromto``
+     - Deklariert kompatibel mit Contao ``^5.7`` und MM Core ``^2.5``; PHP ``^8.4`` fürs Hosting. Filtert nach Startdatum im gewählten Bereich; ob auch Events erfasst werden sollen, die vorher starten und in den Bereich hineinreichen, ist offen. `Datumsbereichsfilter <https://metamodels.readthedocs.io/en/latest/manual/component/filter/fromto-date.html>`__
+   * - Nur veröffentlichte Events
+     - Fester Filter ``checkbox_published`` auf ``published``; ``works_with`` nennt ``checkbox``
+     - Early Access
+     - Paket ``attribute_checkbox``
+     - Deklariert kompatibel mit Contao ``^5.7`` und MM Core ``^2.5``; PHP ``^8.4`` fürs Hosting. ``attribute_count`` ist im Katalog nicht angegeben.
+   * - Detailseite
+     - ``simplelookup`` mit ``translatedalias``; der Katalog führt ``translatedalias`` als unterstützten Typ
+     - **Core: public**
+     - ``metamodels/core``
+     - Deklariert kompatibel mit Contao ``^5.7``; PHP ``^8.4`` fürs Hosting. Seiten- und Alias-Einstellungen für MM 2.5 prüfen.
+   * - Absteigende Sortierung
+     - Kein Attributtyp; Liste nach Startdatum sortieren
+     - Nicht paketgebunden
+     - —
+     - Sortierbarkeit und konkrete Sortierkonfiguration sind im JSON nicht belegt; prüfen.
+
+Für die verwendeten Early-Access-Pakete steht in der MM-2.5-Linie ``contao/core-bundle: ^5.7``, ``metamodels/core: ^2.5``
+und ``php: ^8.4``. Die PHP-Version ist eine Hosting-Voraussetzung, keine Zielversion des Projekts. Das Core-Paket ist
+``public`` und hat in seiner MM-2.5-Linie zusätzlich Abhängigkeiten wie ``dc-general: ^2.5@dev``, Events-Bindings ``^5.7``,
+Meta-Palettes ``^2.1``, Translator ``^2.6`` und URL Builder ``^2.1``.
+
+Der Installationsstand ist unbekannt, da weder ``composer show`` noch ``composer.json`` vorliegt. ``frontend_editing.requires``
 ist für die angefragten Funktionen nicht relevant.
 
-### Umsetzung und offene Punkte
+Umsetzung und offene Punkte
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-- Die Liste zeigt veröffentlichte Events mit Titel, Thumbnail, Startdatum, Uhrzeit und Ort; Sortierung nach Startdatum
+* Die Liste zeigt veröffentlichte Events mit Titel, Thumbnail, Startdatum, Uhrzeit und Ort; Sortierung nach Startdatum
   absteigend.
-- Das Enddatum wird bei aktivem `multi_day` eingeblendet. Das Handbuch beschreibt bedingte Feldsichtbarkeit; ob die
+* Das Enddatum wird bei aktivem ``multi_day`` eingeblendet. Das Handbuch beschreibt bedingte Feldsichtbarkeit; ob die
   Pflichtangabe für Enddatum ebenfalls bedingt erzwungen werden kann, ist noch zu prüfen.
-  [Eingabemasken](https://metamodels.readthedocs.io/de/latest/manual/component/dca.html)
-- Ein abgesagtes Event bleibt bei gesetztem `published` sichtbar und erhält einen Absagehinweis. Die bedingte Ausgabe
+  `Eingabemasken <https://metamodels.readthedocs.io/de/latest/manual/component/dca.html>`__
+* Ein abgesagtes Event bleibt bei gesetztem ``published`` sichtbar und erhält einen Absagehinweis. Die bedingte Ausgabe
   dafür muss in der Render-Konfiguration oder einem Template umgesetzt werden.
-- Backend-Widgets, Backend-Suchbarkeit, Sortierung und das endgültige Listen-/Detailseitenlayout sind konkret in MM 2.5
+* Backend-Widgets, Backend-Suchbarkeit, Sortierung und das endgültige Listen-/Detailseitenlayout sind konkret in MM 2.5
   zu prüfen. Die konsultierten Handbuchseiten sind als MM-2.4-Dokumentation ausgewiesen; sie belegen die Konzepte, aber
   nicht automatisch jede Bedienungs- oder Versionsdetails für 2.5.
 
